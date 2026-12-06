@@ -117,6 +117,7 @@ onBeforeUnmount(() => {
         :times="times"
         :time-zone="timeZone"
       />
+      <NearbyPanel :lat="lat" :lon="lon" />
       <PlaceSearch @update="emit('place', $event)" />
       <PlaceInputs :lat="lat" :lon="lon" @update="emit('place', $event)" />
       <nav :aria-label="t('sheet.legalLabel')">

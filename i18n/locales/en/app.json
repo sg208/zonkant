@@ -7,7 +7,7 @@
   },
   "home": {
     "title": "Zonkant - sun and shadow planner",
-    "description": "See where the sun is and where its shadow falls, for any place and time.",
+    "description": "See where the sun is, where its shadow falls and what lives nearby, for any place and time.",
     "startNote": "Starting near {city}, from your time zone"
   },
   "map": {
@@ -72,10 +72,10 @@
     "locate": "Locate me",
     "enterNumber": "Enter a number",
     "outOfRange": "{label} must be between -{limit} and {limit}",
-    "hint": "Your location stays on this device and is never sent anywhere.",
+    "hint": "Your exact location stays on this device and is never sent anywhere.",
     "geo": {
       "pending": "Finding your location…",
-      "granted": "Location found. It stays on this device.",
+      "granted": "Location found. The exact spot stays on this device.",
       "denied": "Location permission was denied. You can still type coordinates or tap the map.",
       "unsupported": "This browser cannot share its location. Type coordinates or tap the map.",
       "error": "Could not get your location. Try again, type coordinates or tap the map."
@@ -94,7 +94,7 @@
   "footer": {
     "heading": "About this site",
     "label": "Footer",
-    "map": "Map data from OpenStreetMap contributors, tiles by OpenFreeMap.",
+    "map": "Map data from OpenStreetMap contributors, tiles by OpenFreeMap. Species from iNaturalist.",
     "copyright": "© {year} Syailendra Ginting. MIT licence."
   },
   "error": {
@@ -103,5 +103,20 @@
     "failedTitle": "Page error",
     "failedBody": "The page could not load (error {code}). Try again in a moment.",
     "home": "Back to the sun planner"
+  },
+  "nearby": {
+    "title": "What lives here",
+    "hint": "Plants and animals people have seen and confirmed within {radius} km, from iNaturalist. Showing them sends this point, rounded to about 1 km, to iNaturalist.",
+    "show": "Show what lives here",
+    "loading": "Looking for species…",
+    "found": "{count} species seen within {radius} km, most seen first | {count} species seen within {radius} km, most seen first",
+    "empty": "No confirmed sightings within {radius} km yet.",
+    "error": "iNaturalist could not be reached. Check your connection and try again.",
+    "retry": "Try again",
+    "listLabel": "Species near this point",
+    "sightings": "{count} sighting | {count} sightings",
+    "photoAlt": "Photo of {name}",
+    "photo": "Photo",
+    "source": "Observations, names and photos from {inat}. Each photo stays with its photographer under the licence shown."
   }
 }

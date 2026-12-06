@@ -34,6 +34,7 @@ usePageHead({
     <ul>
       <li>{{ t('privacy.who.tiles') }}</li>
       <li>{{ t('privacy.who.photon', { locate: locateLabel }) }}</li>
+      <li>{{ t('privacy.who.inaturalist', { show: t('nearby.show') }) }}</li>
       <li>{{ t('privacy.who.cloudflare') }}</li>
     </ul>
     <p>{{ t('privacy.who.local') }}</p>
