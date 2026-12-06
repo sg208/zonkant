@@ -47,6 +47,24 @@ afterEach(() => {
 });
 
 describe('NearbyPanel', () => {
+  it('moves focus to the status when the show button leaves the page', async () => {
+    const wrapper = await mountPanel();
+    const host = document.createElement('div');
+    document.body.append(host);
+    wrapper.unmount();
+    const attached = await mountSuspended(NearbyPanel, {
+      props: { lat: 52.3731, lon: 4.8926 },
+      attachTo: host,
+    });
+    await attached.get('button').trigger('click');
+    await flushPromises();
+    expect(document.activeElement).toBe(
+      attached.get('[role="status"]').element
+    );
+    attached.unmount();
+    host.remove();
+  });
+
   it('is a labelled section that sends nothing until the button is pressed', async () => {
     const wrapper = await mountPanel();
     const section = wrapper.get('section');

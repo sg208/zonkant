@@ -16,6 +16,27 @@ const { isShown, status, species, total, show, retry } = useNearbySpecies(
   appLocale
 );
 const radius = NEARBY_RADIUS_KM;
+const statusElement = ref<HTMLElement | null>(null);
+// The pressed button leaves the DOM; focus moves to the status so keyboard
+// and screen-reader users stay in the panel instead of dropping to <body>
+const moveFocusToStatus = async (): Promise<void> => {
+  await nextTick();
+  statusElement.value?.focus();
+};
+const handleShow = (): void => {
+  show();
+  void moveFocusToStatus();
+};
+const handleRetry = (): void => {
+  retry();
+  void moveFocusToStatus();
+};
+// Old rows stay while a refresh runs, so the controls below do not jump
+const isListVisible = computed(
+  () =>
+    species.value.length > 0 &&
+    (status.value === 'results' || status.value === 'loading')
+);
 
 const formatCount = (count: number): string =>
   new Intl.NumberFormat(intlTag.value).format(count);
@@ -35,22 +56,30 @@ const statusText = computed(() => {
   <section class="nearby" :aria-labelledby="titleId">
     <h2 :id="titleId" class="nearby__title">{{ t('nearby.title') }}</h2>
     <p class="nearby__hint">{{ t('nearby.hint', { radius }) }}</p>
-    <button v-if="!isShown" type="button" class="nearby__button" @click="show">
+    <button
+      v-if="!isShown"
+      type="button"
+      class="nearby__button"
+      @click="handleShow"
+    >
       {{ t('nearby.show') }}
     </button>
-    <p class="nearby__status" role="status">{{ statusText }}</p>
+    <p ref="statusElement" class="nearby__status" role="status" tabindex="-1">
+      {{ statusText }}
+    </p>
     <button
       v-if="status === 'error'"
       type="button"
       class="nearby__button"
-      @click="retry"
+      @click="handleRetry"
     >
       {{ t('nearby.retry') }}
     </button>
 
     <ul
-      v-if="status === 'results'"
+      v-if="isListVisible"
       class="nearby__list"
+      :aria-busy="status === 'loading'"
       :aria-label="t('nearby.listLabel')"
     >
       <li v-for="item in species" :key="item.id" class="nearby__item">
@@ -128,7 +157,18 @@ const statusText = computed(() => {
   color: var(--ink-soft);
 }
 .nearby__status:empty {
-  display: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.nearby {
+  position: relative;
+}
+.nearby__status:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
 }
 .nearby__status {
   font-weight: 600;
