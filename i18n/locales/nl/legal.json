@@ -1,8 +1,8 @@
 {
-  "updated": "Bijgewerkt op 4 november 2026",
+  "updated": "Bijgewerkt op 6 december 2026",
   "privacy": {
     "title": "Privacy",
-    "description": "Zonkant plaatst geen cookies, volgt je niet en bewaart niets in je browser. Je locatie blijft op je apparaat.",
+    "description": "Zonkant plaatst geen cookies, volgt je niet en bewaart niets in je browser. Je exacte locatie blijft op je apparaat.",
     "lead": "Zonkant verzamelt niets over jou. Er zijn geen accounts, geen cookies en geen tracking.",
     "device": {
       "heading": "Wat op je apparaat blijft",
@@ -11,7 +11,7 @@
     },
     "location": {
       "heading": "Je locatie",
-      "press": "Je positie wordt alleen opgehaald als je op “{locate}” tikt, en dan één keer. Die blijft op je apparaat: ze wordt niet naar deze site of naar iemand anders gestuurd. Je kunt ook coördinaten invullen of op de kaart tikken.",
+      "press": "Je positie wordt alleen opgehaald als je op “{locate}” tikt, en dan één keer. De exacte positie blijft op je apparaat en wordt niet naar deze site of naar iemand anders gestuurd. Je kunt ook coördinaten invullen of op de kaart tikken.",
       "zone": "Staat er geen plaats in het adres, dan begint de kaart bij de locatie van de tijdzone van je apparaat. Die tijdzone wordt op je apparaat uitgelezen en nergens naartoe gestuurd.",
       "shared": "De plaats en het tijdstip die je kiest, komen in het adres van de pagina te staan (bijvoorbeeld {example}), zodat je de weergave kunt bewaren of delen. Iedereen aan wie je dat adres geeft, kan die coördinaten zien."
     },
@@ -21,7 +21,8 @@
       "tiles": "tiles.openfreemap.org levert de kaartstijl, de tegels, de sprites en de lettertekens. Het ontvangt het gebied van de kaart dat je bekijkt.",
       "photon": "photon.komoot.io zoekt plaatsen als je het zoekveld gebruikt. De zoektekst die je typt wordt samen met je IP-adres naar Photon gestuurd, maar pas na 3 tekens en een korte pauze. Photon wordt beheerd door komoot en gebruikt gegevens van OpenStreetMap. Coördinaten en je positie van “{locate}” worden er nooit naartoe gestuurd.",
       "cloudflare": "Cloudflare host deze site en levert de bestanden.",
-      "local": "De stand van de zon wordt in je browser berekend. Lettertypen en pictogrammen komen van deze site, niet van een derde partij."
+      "local": "De stand van de zon wordt in je browser berekend. Lettertypen en pictogrammen komen van deze site, niet van een derde partij.",
+      "inaturalist": "api.inaturalist.org laat zien wat er bij het punt leeft, maar pas als je op “{show}” tikt. Het krijgt dan dat punt, afgerond op ongeveer 1 km, en opnieuw elke keer dat je het punt verplaatst. Foto’s van soorten komen van inaturalist-open-data.s3.amazonaws.com en static.inaturalist.org. iNaturalist wordt beheerd door een stichting zonder winstoogmerk en kan je IP-adres zien."
     },
     "tracking": {
       "heading": "Tracking",
@@ -101,7 +102,7 @@
   },
   "credits": {
     "title": "Bronnen",
-    "description": "De kaartgegevens, tegels, bibliotheken en het lettertype waarop Zonkant is gebouwd.",
+    "description": "De kaartgegevens, tegels, soortgegevens, bibliotheken en het lettertype waarop Zonkant is gebouwd.",
     "lead": "Zonkant is gebouwd op open data en opensourcewerk. Dank aan iedereen die daaraan heeft bijgedragen.",
     "heading": "Kaart en code",
     "items": {
@@ -116,7 +117,8 @@
       "tiktokSans": "Het lettertype, zelf gehost via Fontsource. SIL Open Font Licence 1.1.",
       "nuxt": "Het webframework. MIT-licentie.",
       "vue": "De UI-bibliotheek. MIT-licentie.",
-      "nuxtI18n": "Nederlandse en Engelse teksten en routes. MIT-licentie."
+      "nuxtI18n": "Nederlandse en Engelse teksten en routes. MIT-licentie.",
+      "inaturalist": "Bevestigde waarnemingen, soortnamen en foto’s. Elke foto staat op naam van de fotograaf, onder de licentie die erbij staat."
     },
     "licences": {
       "heading": "Licentieteksten",

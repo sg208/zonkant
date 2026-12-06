@@ -16,7 +16,7 @@ describe('Legal pages', () => {
     const headings = wrapper.findAll('h1');
     expect(headings).toHaveLength(1);
     expect(headings[0]?.text()).toBe(title);
-    expect(wrapper.text()).toContain('Updated 4 November 2026');
+    expect(wrapper.text()).toContain('Updated 6 December 2026');
   });
 
   it('privacy names the tile host and states the on-device promises', async () => {
@@ -41,6 +41,14 @@ describe('Legal pages', () => {
     expect(text).toContain(
       'Coordinates and your "Locate me" position are never sent'
     );
+  });
+
+  it('privacy discloses that iNaturalist gets a rounded point only after asking', async () => {
+    const text = (await mountSuspended(PrivacyPage)).text();
+    expect(text).toContain('api.inaturalist.org');
+    expect(text).toContain('only after you press "Show what lives here"');
+    expect(text).toContain('rounded to about 1 km');
+    expect(text).toContain('inaturalist-open-data.s3.amazonaws.com');
   });
 
   it('terms warns about estimates and the sun', async () => {
@@ -72,6 +80,7 @@ describe('Legal pages', () => {
       'Nuxt',
       'Vue',
       'Photon',
+      'iNaturalist',
     ]) {
       const entry = entries.find((node) => node.text().includes(name));
       expect(entry, name).toBeDefined();
@@ -98,7 +107,7 @@ describe('Legal pages in Dutch', () => {
     const headings = wrapper.findAll('h1');
     expect(headings).toHaveLength(1);
     expect(headings[0]?.text()).toBe(title);
-    expect(wrapper.text()).toContain('Bijgewerkt op 4 november 2026');
+    expect(wrapper.text()).toContain('Bijgewerkt op 6 december 2026');
     expect(wrapper.text()).not.toContain('Updated');
   });
 

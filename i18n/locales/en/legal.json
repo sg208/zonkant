@@ -1,8 +1,8 @@
 {
-  "updated": "Updated 4 November 2026",
+  "updated": "Updated 6 December 2026",
   "privacy": {
     "title": "Privacy",
-    "description": "Zonkant sets no cookies, has no tracking and stores nothing in your browser. Your location stays on your device.",
+    "description": "Zonkant sets no cookies, has no tracking and stores nothing in your browser. Your exact location stays on your device.",
     "lead": "Zonkant does not collect anything about you. It has no accounts, no cookies and no tracking.",
     "device": {
       "heading": "What stays on your device",
@@ -11,7 +11,7 @@
     },
     "location": {
       "heading": "Your location",
-      "press": "Your position is read only when you press \"{locate}\", and only once. It stays on your device: it is never sent to this site or to anyone else. You can also type coordinates or tap the map instead.",
+      "press": "Your position is read only when you press \"{locate}\", and only once. The exact position stays on your device and is never sent to this site or to anyone else. You can also type coordinates or tap the map instead.",
       "zone": "When the address has no place in it, the map starts at the location of your device's time zone. The time zone is read on your device and is never sent anywhere.",
       "shared": "The place and time you pick are written into the address of the page (for example {example}) so you can bookmark or share the view. Whoever you give that address to can see those coordinates."
     },
@@ -21,7 +21,8 @@
       "tiles": "tiles.openfreemap.org supplies the map style, tiles, sprites and glyphs. It receives the area of the map you look at.",
       "photon": "photon.komoot.io finds places when you use the search field. The search text you type is sent to it, together with your IP address, but only after 3 characters and a short pause. Photon is run by komoot and uses OpenStreetMap data. Coordinates and your \"{locate}\" position are never sent to it.",
       "cloudflare": "Cloudflare hosts this site and delivers its files.",
-      "local": "Sun positions are calculated in your browser. Fonts and icons are served from this site, not from a third party."
+      "local": "Sun positions are calculated in your browser. Fonts and icons are served from this site, not from a third party.",
+      "inaturalist": "api.inaturalist.org lists what lives near the point, but only after you press \"{show}\". It then receives that point rounded to about 1 km, and again each time you move the point. Species photos load from inaturalist-open-data.s3.amazonaws.com and static.inaturalist.org. iNaturalist is run by a nonprofit and can see your IP address."
     },
     "tracking": {
       "heading": "Tracking",
@@ -101,7 +102,7 @@
   },
   "credits": {
     "title": "Credits",
-    "description": "The map data, tiles, libraries and font that Zonkant is built on.",
+    "description": "The map data, tiles, species data, libraries and font that Zonkant is built on.",
     "lead": "Zonkant stands on open data and open-source work. Thank you to everyone behind it.",
     "heading": "Map and code",
     "items": {
@@ -116,7 +117,8 @@
       "tiktokSans": "The typeface, self-hosted through Fontsource. SIL Open Font Licence 1.1.",
       "nuxt": "The web framework. MIT licence.",
       "vue": "The UI library. MIT licence.",
-      "nuxtI18n": "Dutch and English text and routes. MIT licence."
+      "nuxtI18n": "Dutch and English text and routes. MIT licence.",
+      "inaturalist": "Research-grade observations, species names and photos. Each photo is credited to its photographer under the licence shown with it."
     },
     "licences": {
       "heading": "Licence texts",

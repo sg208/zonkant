@@ -1,14 +1,17 @@
 # Zonkant
 
-Find the sunny side. A sun and shadow planner: tap a point on the map to draw the sunrise, sunset, current sun and shadow directions, and read the sun's height, key times and shadow length. Live at https://zonkant.engg.app.
+Find the sunny side, and see what lives there. Tap a point on the map to draw the sunrise, sunset, current sun and shadow directions, read the sun's height, key times and shadow length, and list the plants and animals people have seen nearby. Live at https://zonkant.engg.app.
+
+Zonkant now includes Field Guide, a separate iNaturalist species app by the same author. Its species query lives on here as the "What lives here" panel.
 
 - Tap the map, search for a city, address or place, type coordinates or use "Locate me"
 - Pick a date and time with a keyboard-friendly slider
 - Read sun height, direction, sunrise, sunset, golden and blue hours, day length and the shadow of a 1 m object
+- Ask what lives here to list the species seen within 3 km on [iNaturalist](https://www.inaturalist.org) (research grade only), with photo, common and scientific name and the photographer's credit and licence
 - Sky view (Beta): hold a phone up and see the sun's path over the camera, with a times table as text alternative
 - Dutch at `/`, English at `/en`: first visit with a non-Dutch browser goes to `/en`; nothing is stored
 - Share the view: place, date and time live in the page address
-- Nothing is stored. The browser only sends map tile requests and, when you search, the search text to [Photon](https://photon.komoot.io)
+- Nothing is stored. The browser only sends map tile requests, the search text to [Photon](https://photon.komoot.io) when you search, and the point rounded to about 1 km to iNaturalist when you ask what lives there
 
 Estimates assume flat ground with no buildings, and times are shown in your device's time zone.
 
@@ -51,14 +54,14 @@ Dutch is the default and lives at the root; English lives under `/en`. A small i
 - `pages/` routes
 - `layouts/` `default` (header, footer) and `app` (full-screen map shell)
 - `components/` UI components
-- `composables/` view state, geolocation, place search, camera stream and device orientation
-- `utils/` sun maths, formatting, URL state, map geometry, Photon geocoding and the sky view maths (`sky*.ts`)
+- `composables/` view state, geolocation, place search, nearby species, camera stream and device orientation
+- `utils/` sun maths, formatting, URL state, map geometry, Photon geocoding, iNaturalist species counts and the sky view maths (`sky*.ts`)
 - `i18n/locales/` Dutch and English texts
 - `tests/` unit, component and end-to-end tests
 
 ## Data and credits
 
-Map data is from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL). Tiles come from [OpenFreeMap](https://openfreemap.org) and [OpenMapTiles](https://www.openmaptiles.org/). Place search uses [Photon](https://photon.komoot.io) by komoot, on OpenStreetMap data. Libraries and the font are credited on the site's credits page, and their licence texts are in [public/THIRD-PARTY-NOTICES.txt](public/THIRD-PARTY-NOTICES.txt).
+Map data is from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL). Tiles come from [OpenFreeMap](https://openfreemap.org) and [OpenMapTiles](https://www.openmaptiles.org/). Place search uses [Photon](https://photon.komoot.io) by komoot, on OpenStreetMap data. Species observations, names and photos come from [iNaturalist](https://www.inaturalist.org). Each photo is shown with its photographer's credit and licence. Libraries and the font are credited on the site's credits page, and their licence texts are in [public/THIRD-PARTY-NOTICES.txt](public/THIRD-PARTY-NOTICES.txt).
 
 ## Licence
 

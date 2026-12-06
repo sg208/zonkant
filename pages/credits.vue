@@ -34,6 +34,11 @@ const credits: Credit[] = [
     noteKey: 'photon',
   },
   {
+    name: 'iNaturalist',
+    href: 'https://www.inaturalist.org',
+    noteKey: 'inaturalist',
+  },
+  {
     name: 'IANA Time Zone Database',
     href: 'https://www.iana.org/time-zones',
     noteKey: 'iana',

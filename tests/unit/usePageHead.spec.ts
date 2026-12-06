@@ -26,7 +26,7 @@ describe('usePageHead', () => {
       .querySelector('meta[name="description"]')
       ?.getAttribute('content');
     expect(description).toBe(
-      'Zonkant sets no cookies, has no tracking and stores nothing in your browser. Your location stays on your device.'
+      'Zonkant sets no cookies, has no tracking and stores nothing in your browser. Your exact location stays on your device.'
     );
   });
 });

@@ -7,7 +7,7 @@
   },
   "home": {
     "title": "Zonkant - zon- en schaduwplanner",
-    "description": "Zie waar de zon staat en waar de schaduw valt, op elke plek en elk moment.",
+    "description": "Zie waar de zon staat, waar de schaduw valt en wat er in de buurt leeft, voor elke plek en elk moment.",
     "startNote": "We beginnen bij {city}, op basis van je tijdzone"
   },
   "map": {
@@ -72,10 +72,10 @@
     "locate": "Mijn locatie",
     "enterNumber": "Vul een getal in",
     "outOfRange": "{label} moet tussen -{limit} en {limit} liggen",
-    "hint": "Je locatie blijft op dit apparaat en wordt nergens naartoe gestuurd.",
+    "hint": "Je exacte locatie blijft op dit apparaat en wordt nergens naartoe gestuurd.",
     "geo": {
       "pending": "Je locatie wordt gezocht…",
-      "granted": "Locatie gevonden. Die blijft op dit apparaat.",
+      "granted": "Locatie gevonden. De exacte plek blijft op dit apparaat.",
       "denied": "Toegang tot je locatie is geweigerd. Je kunt nog steeds coördinaten invullen of op de kaart tikken.",
       "unsupported": "Deze browser kan je locatie niet delen. Vul coördinaten in of tik op de kaart.",
       "error": "Je locatie kon niet worden opgehaald. Probeer het opnieuw, vul coördinaten in of tik op de kaart."
@@ -94,7 +94,7 @@
   "footer": {
     "heading": "Over deze site",
     "label": "Voettekst",
-    "map": "Kaartgegevens van OpenStreetMap-bijdragers, tegels van OpenFreeMap.",
+    "map": "Kaartgegevens van OpenStreetMap-bijdragers, tegels van OpenFreeMap. Soorten van iNaturalist.",
     "copyright": "© {year} Syailendra Ginting. MIT-licentie."
   },
   "error": {
@@ -103,5 +103,20 @@
     "failedTitle": "Er ging iets mis",
     "failedBody": "De pagina kon niet worden geladen (fout {code}). Probeer het over een moment opnieuw.",
     "home": "Terug naar de planner"
+  },
+  "nearby": {
+    "title": "Wat leeft hier",
+    "hint": "Planten en dieren die mensen binnen {radius} km hebben gezien en laten bevestigen, via iNaturalist. Als je ze toont, gaat dit punt, afgerond op ongeveer 1 km, naar iNaturalist.",
+    "show": "Toon wat hier leeft",
+    "loading": "Soorten zoeken…",
+    "found": "{count} soort gezien binnen {radius} km, meest geziene eerst | {count} soorten gezien binnen {radius} km, meest geziene eerst",
+    "empty": "Nog geen bevestigde waarnemingen binnen {radius} km.",
+    "error": "iNaturalist is niet bereikbaar. Controleer je verbinding en probeer het opnieuw.",
+    "retry": "Opnieuw proberen",
+    "listLabel": "Soorten bij dit punt",
+    "sightings": "{count} waarneming | {count} waarnemingen",
+    "photoAlt": "Foto van {name}",
+    "photo": "Foto",
+    "source": "Waarnemingen, namen en foto’s van {inat}. Elke foto hoort bij de fotograaf, onder de licentie die erbij staat."
   }
 }
