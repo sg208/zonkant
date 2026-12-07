@@ -1,5 +1,5 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const FILES = ['app', 'legal', 'sky'] as const;
@@ -82,5 +82,51 @@ describe('nuxt.config i18n', () => {
 
   it('does not hard-code the html lang', () => {
     expect(config).not.toMatch(/htmlAttrs:\s*\{\s*lang/);
+  });
+});
+
+const SOURCE_DIRS = ['components', 'pages', 'composables', 'utils'];
+const SOURCE_EXTENSIONS = ['.vue', '.ts'];
+// Static string literals only: t('a.b'), $t("a.b"), labelKey: 'a.b'
+const KEY_PATTERN =
+  /(?:\bt\(|\$t\(|labelKey:\s*)(['"])([A-Za-z][\w-]*(?:\.[\w-]+)*)\1/g;
+
+const sourceFiles = (dir: string): string[] =>
+  readdirSync(resolve(root, dir), { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) return sourceFiles(path);
+    return SOURCE_EXTENSIONS.some((extension) => path.endsWith(extension))
+      ? [path]
+      : [];
+  });
+
+const literalKeys = (): Map<string, string[]> => {
+  const keys = new Map<string, string[]>();
+  for (const file of SOURCE_DIRS.flatMap(sourceFiles)) {
+    const text = readFileSync(resolve(root, file), 'utf8');
+    for (const match of text.matchAll(KEY_PATTERN)) {
+      const key = match[2] ?? '';
+      keys.set(key, [...(keys.get(key) ?? []), file]);
+    }
+  }
+  return keys;
+};
+
+describe('translation keys used in source', () => {
+  it('finds literal keys, including the legal link label keys', () => {
+    const keys = literalKeys();
+    expect(keys.size).toBeGreaterThan(10);
+    expect(keys.has('links.privacy')).toBe(true);
+  });
+
+  it('resolves every literal key in both nl and en', () => {
+    for (const locale of ['nl', 'en']) {
+      const messages = merged(locale);
+      for (const [key, files] of literalKeys()) {
+        expect(messages.has(key), `${locale}:${key} used in ${files[0]}`).toBe(
+          true
+        );
+      }
+    }
   });
 });

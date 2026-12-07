@@ -56,3 +56,14 @@ describe('SunSheet place search', () => {
     expect(wrapper.emitted('place')).toEqual([[{ lat: 1, lon: 2 }]]);
   });
 });
+
+describe('SunSheet legal links', () => {
+  it('renders translated link labels, never raw keys', async () => {
+    const wrapper = await mountSheet(new Date(2026, 5, 21, 13, 42));
+    const text = wrapper.text();
+    for (const label of ['Accessibility', 'Privacy', 'Terms', 'Credits']) {
+      expect(text, label).toContain(label);
+    }
+    expect(text).not.toContain('sheet.links.');
+  });
+});

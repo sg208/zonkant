@@ -30,10 +30,10 @@ const { t } = useI18n();
 const localePath = useLocalePath();
 const { appLocale } = useAppLocale();
 const legalLinks = [
-  { to: '/accessibility', labelKey: 'sheet.links.accessibility' },
-  { to: '/privacy', labelKey: 'sheet.links.privacy' },
-  { to: '/terms', labelKey: 'sheet.links.terms' },
-  { to: '/credits', labelKey: 'sheet.links.credits' },
+  { to: '/accessibility', labelKey: 'links.accessibility' },
+  { to: '/privacy', labelKey: 'links.privacy' },
+  { to: '/terms', labelKey: 'links.terms' },
+  { to: '/credits', labelKey: 'links.credits' },
 ] as const;
 const { repoUrl } = useAppConfig();
 // Sky view opens on the same place and moment as the map
