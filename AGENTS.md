@@ -1,9 +1,9 @@
 # AGENTS.md
 
 - PROJECT: zonkant — "what's around me" outdoor planner: sun and shadow + what lives near the point (iNaturalist), Nuxt 4 static site + OpenLayers + suncalc (`README.md:3`). Field Guide (sg208/fieldguide) was merged in on 2026-12-06 as the "What lives here" panel; its iNaturalist query logic is ported to `utils/inaturalist.ts`
-- STATUS: v0.1.4 released (tag `v0.1.4`, `main`); last recorded deploy v0.1.2 to https://zonkant.engg.app on 2026-11-04 (`DEPLOYMENT.md:3`) <!-- enggflo -->
-- LEARNINGS: `.enggflo/learning.md` · DECISIONS: `.enggflo/brain.md` · DESIGN: `design.md`
-- GITIGNORE: `.enggflo/` is ignored (`.gitignore:72`) — see Gotchas
+- STATUS: v0.1.4 released (tag `v0.1.4`, `main`); last recorded deploy v0.1.2 to https://zonkant.engg.app on 2026-11-04 (`DEPLOYMENT.md:3`)
+- LEARNINGS: local learnings log (not tracked) · DECISIONS: local brain notes (not tracked) · DESIGN: `design.md`
+- GITIGNORE: local tooling state is git-excluded locally — see Gotchas
 
 ## Commands
 
@@ -26,12 +26,12 @@ pnpm run deploy                  # verified 2026-11-03 (wrangler deploy step, ru
 
 | Task                   | Route                                                                                                    |
 | ---------------------- | -------------------------------------------------------------------------------------------------------- |
-| feature build          | `/enggflo-ship` (commits + pushes current branch, no PR)                                                 |
-| bug                    | `/enggflo-bugfix`                                                                                        |
+| feature build          | ship workflow (commits + pushes current branch, no PR)                                                   |
+| bug                    | bugfix workflow                                                                                          |
 | UI / visual            | `taste-skill:design-taste-frontend` + `.taste-skill/direction.json` (`direction.id` = `flat-instrument`) |
-| dependency review      | `/enggflo-maintenance` → `.backlog/` items                                                               |
-| backlog item           | `/enggflo-backlog`                                                                                       |
-| promote develop → main | `/enggflo-release` (first release creates `main`)                                                        |
+| dependency review      | maintenance workflow → local backlog items                                                               |
+| backlog item           | backlog workflow                                                                                         |
+| promote develop → main | release workflow (first release creates `main`)                                                          |
 
 ## Architecture
 
@@ -46,14 +46,14 @@ pnpm run deploy                  # verified 2026-11-03 (wrangler deploy step, ru
 | sun maths               | `utils/sun.ts` (suncalc adapter: `readSun`, `getDayTimes`, `shadowLength`) · `utils/sunLines.ts` (bearing lines) · types `types/sun.ts`                                                                                                                                                                                                                                                                                                             |
 | URL state               | `utils/urlState.ts` (`parseViewState`, `toQuery`, `viewStateToDate`) · `composables/useViewState.ts` (write debounce 300 ms)                                                                                                                                                                                                                                                                                                                        |
 | place search            | `utils/geocode.ts` (`buildSearchUrl`, `parsePhoton`) · `composables/usePlaceSearch.ts` (350 ms debounce, min 3 chars, abort stale) · `components/PlaceSearch.vue` · types `types/geocode.ts`                                                                                                                                                                                                                                                        |
-| nearby species          | `utils/inaturalist.ts` (`buildSpeciesCountsUrl`, `parseSpeciesCounts`, `PHOTO_HOSTS`; ported from Field Guide `src/lib/inatMap.ts`) · `composables/useNearbySpecies.ts` (opt-in `show()`, then follows the point; 400 ms debounce, 8 s timeout, abort stale, in-memory 6 h cache) · `components/NearbyPanel.vue` (in `SunSheet`) · types `types/nearby.ts` <!-- enggflo -->                                                                         |
+| nearby species          | `utils/inaturalist.ts` (`buildSpeciesCountsUrl`, `parseSpeciesCounts`, `PHOTO_HOSTS`; ported from Field Guide `src/lib/inatMap.ts`) · `composables/useNearbySpecies.ts` (opt-in `show()`, then follows the point; 400 ms debounce, 8 s timeout, abort stale, in-memory 6 h cache) · `components/NearbyPanel.vue` (in `SunSheet`) · types `types/nearby.ts`                                                                                          |
 | geolocation             | `composables/useGeolocation.ts` (never stored)                                                                                                                                                                                                                                                                                                                                                                                                      |
-| zone start              | `utils/zoneStart.ts` (`zonePlace`, lazy chunk) · `utils/zoneCoords.ts` (generated: `node scripts/gen-zone-coords.mjs <zone.tab> <tzdata.zi> utils/zoneCoords.ts` + prettier) · `useViewState` `adoptStart` (no URL write) · `pages/index.vue` `onMounted` announces via `.page__start-note` status <!-- enggflo -->                                                                                                                                 |
-| formatting              | `utils/format.ts` (`toAppLocale`, `intlTagFor`) · `utils/dateText.ts` (`YYYY-MM-DD` / `HH:MM` text ↔ local `Date`) · `utils/angles.ts` (`wrapDegrees`) · `composables/useAppLocale.ts` (`appLocale`, `intlTag`) · `composables/usePageHead.ts` (title `<t> - Zonkant` + description, all 5 content pages) <!-- enggflo -->                                                                                                                          |
+| zone start              | `utils/zoneStart.ts` (`zonePlace`, lazy chunk) · `utils/zoneCoords.ts` (generated: `node scripts/gen-zone-coords.mjs <zone.tab> <tzdata.zi> utils/zoneCoords.ts` + prettier) · `useViewState` `adoptStart` (no URL write) · `pages/index.vue` `onMounted` announces via `.page__start-note` status                                                                                                                                                  |
+| formatting              | `utils/format.ts` (`toAppLocale`, `intlTagFor`) · `utils/dateText.ts` (`YYYY-MM-DD` / `HH:MM` text ↔ local `Date`) · `utils/angles.ts` (`wrapDegrees`) · `composables/useAppLocale.ts` (`appLocale`, `intlTag`) · `composables/usePageHead.ts` (title `<t> - Zonkant` + description, all 5 content pages)                                                                                                                                           |
 | tokens                  | `assets/css/main.css` · colours mirrored in `utils/palette.ts` (checked by `tests/unit/palette.spec.ts`)                                                                                                                                                                                                                                                                                                                                            |
 | edge headers            | `public/_headers` (CSP Report-Only; Permissions-Policy `camera=(self)` + sensors for Sky view) · `wrangler.jsonc` (Worker static assets `.output/public`)                                                                                                                                                                                                                                                                                           |
-| i18n                    | `nuxt.config.ts` `i18n` (`prefix_except_default`, `detectBrowserLanguage: false`) · loaders `i18n/locales/{nl,en}.ts` → `{nl,en}/{app,legal,sky}.json` · `utils/langRedirect.ts` (inline head script, nl routes) · `components/LanguageSwitcher.vue` · see `design.md` § i18n routing <!-- enggflo -->                                                                                                                                              |
-| sky view                | `pages/sky.vue` · `components/SkyCanvas.client.vue` (in `<ClientOnly>`) · `SkyControls.vue` · `SkyTimesTable.vue` · `utils/{skyPath,skyProjection,skyCalibration,deviceOrientation,skyAccess,skyDraw}.ts` · `composables/{useCameraStream,useDeviceOrientation,useSkyCalibration}.ts` · types `types/sky.ts` <!-- enggflo -->                                                                                                                       |
+| i18n                    | `nuxt.config.ts` `i18n` (`prefix_except_default`, `detectBrowserLanguage: false`) · loaders `i18n/locales/{nl,en}.ts` → `{nl,en}/{app,legal,sky}.json` · `utils/langRedirect.ts` (inline head script, nl routes) · `components/LanguageSwitcher.vue` · see `design.md` § i18n routing                                                                                                                                                               |
+| sky view                | `pages/sky.vue` · `components/SkyCanvas.client.vue` (in `<ClientOnly>`) · `SkyControls.vue` · `SkyTimesTable.vue` · `utils/{skyPath,skyProjection,skyCalibration,deviceOrientation,skyAccess,skyDraw}.ts` · `composables/{useCameraStream,useDeviceOrientation,useSkyCalibration}.ts` · types `types/sky.ts`                                                                                                                                        |
 | data flow               | `pages/index.vue` state → `readSun` / `getDayTimes` → SunSheet + SunPanel readouts and SunMap bearings; URL ↔ `useViewState`                                                                                                                                                                                                                                                                                                                        |
 | data source             | tiles: `https://tiles.openfreemap.org` (`components/SunMap.client.vue:29`) · geocoding: `https://photon.komoot.io/api/` (`utils/geocode.ts`), browser fetch, only typed text sent · species: `https://api.inaturalist.org/v1/observations/species_counts` (research grade, 3 km, 10 rows, iNat `locale` = site locale), browser fetch, point rounded to 2 decimals, photos from `inaturalist-open-data.s3.amazonaws.com` / `static.inaturalist.org` |
 | conventions             | explicit return types (`eslint.config.mjs:6`) · `script-setup` only (`:24`) · TS blocks (`:25`) · Prettier single quotes (`.prettierrc.json`)                                                                                                                                                                                                                                                                                                       |
@@ -81,7 +81,7 @@ pnpm run deploy                  # verified 2026-11-03 (wrangler deploy step, ru
 
 ## Gotchas
 
-- `.gitignore:72` ignores `.enggflo/` — enggflo files here are untracked; `commit.mjs` will not stage ignored paths (same as pokedex: `git check-ignore -v .enggflo/brain.md`)
+- Local tooling state is untracked and git-excluded locally; the commit helper will not stage ignored paths
 - `composables/useViewState.ts:7` — the composable owns the query re-parse: setup plus a continuous `route.fullPath` watch, skipping the echo of its own `router.replace` (`lastWritten`); `pages/index.vue` does not parse the query
 - `components/SunMap.client.vue:218-222` — `webfonts` must stay passed; the bundle still holds the unused jsDelivr template (`grep -l cdn.jsdelivr .output/public/_nuxt/*.js` after `pnpm build`)
 - `components/SunMap.client.vue:2` — `import 'ol/ol.css'` must stay; without it zoom controls render `position: static`
@@ -90,23 +90,23 @@ pnpm run deploy                  # verified 2026-11-03 (wrangler deploy step, ru
 - `app.config.ts:3` — `repoUrl` = github.com/sg208/zonkant (resolves, HTTP 200 on 2026-11-03)
 - `wrangler.jsonc:8` — custom domain `zonkant.engg.app`; `workers_dev` and preview URLs off (`wrangler.jsonc:9-10`)
 - `playwright.config.ts:19` — e2e serves `.output/public` on 4312; run `pnpm build` first (`test:e2e` does)
-- `nuxt.config.ts` i18n — ONE loader file per locale (`i18n/locales/<code>.ts`); listing several JSON `files` logs "Cannot assign to read only property" and now fails the build (exit 1 via `scripts/check-build-warnings.mjs`; was exit 0) (`.enggflo/learning.md` `i18n-multi-file-readonly-merge`) <!-- enggflo -->
-- `vitest.config.ts` overrides i18n `defaultLocale: 'en'` for tests; Dutch component tests mount with `route: '/nl'`. e2e uses `/en/…` (Playwright locale en-US) and `/…` for Dutch <!-- enggflo -->
-- e2e on the map page MUST wait for `.ol-viewport` attached before typing; i18n preload slows hydration (`.enggflo/learning.md` `e2e-type-before-hydration`) <!-- enggflo -->
-- `tests/unit/i18nKeys.spec.ts` — nl and en need identical keys and `{placeholders}`; top-level keys MUST NOT repeat across `app`/`legal`/`sky` (shallow merge in the loaders) <!-- enggflo -->
-- `tests/e2e/sky.e2e.ts` — fake camera flags are file-level `test.use`; the sun marker is the only `rgb(255,212,0)` paint (pixel probe relies on it). Real-device compass accuracy is unverified (manual) <!-- enggflo -->
+- `nuxt.config.ts` i18n — ONE loader file per locale (`i18n/locales/<code>.ts`); listing several JSON `files` logs "Cannot assign to read only property" and now fails the build (exit 1 via `scripts/check-build-warnings.mjs`; was exit 0)
+- `vitest.config.ts` overrides i18n `defaultLocale: 'en'` for tests; Dutch component tests mount with `route: '/nl'`. e2e uses `/en/…` (Playwright locale en-US) and `/…` for Dutch
+- e2e on the map page MUST wait for `.ol-viewport` attached before typing; i18n preload slows hydration
+- `tests/unit/i18nKeys.spec.ts` — nl and en need identical keys and `{placeholders}`; top-level keys MUST NOT repeat across `app`/`legal`/`sky` (shallow merge in the loaders)
+- `tests/e2e/sky.e2e.ts` — fake camera flags are file-level `test.use`; the sun marker is the only `rgb(255,212,0)` paint (pixel probe relies on it). Real-device compass accuracy is unverified (manual)
 - `vitest.config.ts:5` and `playwright.config.ts:13` pin Europe/Amsterdam; sun-time assertions depend on it
 - `utils/sun.ts:71` — day times use the device zone offset; `pages/index.vue:17-23` computes them at 12:00 so slider moves skip the scan
-- `utils/zoneCoords.ts` is generated — NEVER hand-edit; tz links only fill ids absent from `zone.tab` (`.enggflo/learning.md` `tz-links-overwrite-zone-tab`). macOS source: `/var/db/timezone/tz/<ver>/zoneinfo/` <!-- enggflo -->
-- `components/PlaceSearch.vue` — list + status popover are absolute overlays; the `role=status` region is visually hidden and the only announcer (popover `aria-hidden`), empty while the list is closed except "Moved to"; Enter with no option highlighted picks the first result; Escape on a closed list clears <!-- enggflo -->
+- `utils/zoneCoords.ts` is generated — NEVER hand-edit; tz links only fill ids absent from `zone.tab`. macOS source: `/var/db/timezone/tz/<ver>/zoneinfo/`
+- `components/PlaceSearch.vue` — list + status popover are absolute overlays; the `role=status` region is visually hidden and the only announcer (popover `aria-hidden`), empty while the list is closed except "Moved to"; Enter with no option highlighted picks the first result; Escape on a closed list clears
 - `tests/unit/noStorage.spec.ts:16` — source scan forbids `localStorage`, `sessionStorage`, cookies, IndexedDB and `console.log`
 - `eslint.config.mjs:1` — imports `.nuxt/eslint.config.mjs`; lint needs `nuxt prepare` first
-- New file under `composables/` → `pnpm exec nuxt prepare` before `pnpm type-check` (stale `.nuxt` types → TS2304); composables stay auto-imported, `~/utils/*` imported explicitly (`.enggflo/learning.md` `new-composable-needs-nuxt-prepare`) <!-- enggflo -->
+- New file under `composables/` → `pnpm exec nuxt prepare` before `pnpm type-check` (stale `.nuxt` types → TS2304); composables stay auto-imported, `~/utils/*` imported explicitly
 - `tests/e2e/search.e2e.ts` — e2e MUST `page.route` Photon; each test asserts Photon requests seen = fulfilled by the mock (real service never hit)
 - `public/_headers:7` — CSP `connect-src` lists `photon.komoot.io`; a new third-party host needs the CSP, `tests/unit/deployConfig.spec.ts`, privacy and credits pages updated together
-- `composables/useNearbySpecies.ts` — NOTHING goes to iNaturalist before the user presses "Show what lives here" (privacy copy promises it); coordinates MUST stay rounded to ~1 km (`utils/inaturalist.ts` `COORD_DECIMALS`). A photo without an attribution or from a host outside `PHOTO_HOSTS` is dropped; `PHOTO_HOSTS` and `img-src` in `public/_headers` are checked together by `tests/unit/deployConfig.spec.ts` <!-- enggflo -->
-- `tests/e2e/nearby.e2e.ts` MUST `page.route` api.inaturalist.org and the photo host; it asserts requests seen = fulfilled (real service never hit) <!-- enggflo -->
-- Hydration warning "contains mismatches" appears on base too when the visit is later than the build (prerendered "now"); compare base vs head under the same `page.clock` offset (`.enggflo/learning.md` `hydration-warning-build-time`)
+- `composables/useNearbySpecies.ts` — NOTHING goes to iNaturalist before the user presses "Show what lives here" (privacy copy promises it); coordinates MUST stay rounded to ~1 km (`utils/inaturalist.ts` `COORD_DECIMALS`). A photo without an attribution or from a host outside `PHOTO_HOSTS` is dropped; `PHOTO_HOSTS` and `img-src` in `public/_headers` are checked together by `tests/unit/deployConfig.spec.ts`
+- `tests/e2e/nearby.e2e.ts` MUST `page.route` api.inaturalist.org and the photo host; it asserts requests seen = fulfilled (real service never hit)
+- Hydration warning "contains mismatches" appears on base too when the visit is later than the build (prerendered "now"); compare base vs head under the same `page.clock` offset
 
 ## References
 
@@ -115,4 +115,4 @@ pnpm run deploy                  # verified 2026-11-03 (wrangler deploy step, ru
 - vitest — https://vitest.dev/llms.txt (llms.txt)
 - @fontsource-variable/tiktok-sans — https://fontsource.org/llms.txt (llms.txt)
 - prettier — https://prettier.io/llms.txt (llms.txt)
-- @nuxtjs/i18n — https://i18n.nuxtjs.org/llms.txt (llms.txt) <!-- enggflo -->
+- @nuxtjs/i18n — https://i18n.nuxtjs.org/llms.txt (llms.txt)

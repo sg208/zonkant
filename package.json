@@ -1,6 +1,6 @@
 {
   "name": "zonkant",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "license": "MIT",
   "private": true,
   "type": "module",
@@ -16,8 +16,8 @@
     "fix": "pnpm lint:fix && pnpm format",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,vue,json,jsonc,css,md}\"",
-    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,vue,json,jsonc,css,md}\"",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,vue,json,jsonc,css,md}\" --ignore-path .gitignore --ignore-path .prettierignore --ignore-path .git/info/exclude",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,vue,json,jsonc,css,md}\" --ignore-path .gitignore --ignore-path .prettierignore --ignore-path .git/info/exclude",
     "type-check": "vue-tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "pnpm build && playwright test",
